@@ -1,4 +1,5 @@
 import 'package:cartly/cart_provider.dart';
+import 'package:cartly/cart_total.dart';
 import 'package:cartly/item.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -34,22 +35,28 @@ class _HomeState extends State<Home> {
               backgroundColor: Colors.white,
             ),
             body: SafeArea(
-              child: Expanded(
-                child: ListView.builder(
-                  itemCount: itemDetails.length,
-                  itemBuilder: (context, index) {
-                    return Item(
-                      itemName: itemDetails[index][1],
-                      itemPrice: itemDetails[index][2],
-                      itemID: itemDetails[index][0],
-                      isInCart: () {
-                        return CartProvider.cartItems.any(
-                          (e) => e[2] == itemDetails[index][0],
+              child: Stack(
+                alignment: AlignmentDirectional.bottomCenter,
+                children: [
+                  Expanded(
+                    child: ListView.builder(
+                      itemCount: itemDetails.length,
+                      itemBuilder: (context, index) {
+                        return Item(
+                          itemName: itemDetails[index][1],
+                          itemPrice: itemDetails[index][2],
+                          itemID: itemDetails[index][0],
+                          isInCart: () {
+                            return CartProvider.cartItems.any(
+                              (e) => e[2] == itemDetails[index][0],
+                            );
+                          },
                         );
                       },
-                    );
-                  },
-                ),
+                    ),
+                  ),
+                  (CartProvider.cartItems.isEmpty) ? Container() : CartTotal(),
+                ],
               ),
             ),
           ),
